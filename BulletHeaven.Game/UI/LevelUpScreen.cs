@@ -196,20 +196,16 @@ public sealed class LevelUpScreen
 
         string title = "CHOOSE YOUR STARTING WEAPON";
         int titleW = Raylib.MeasureText(title, 26);
-        Raylib.DrawText(title, (1280 - titleW) / 2, 92, 26, new Color(80, 235, 215, 255));
-
-        string subtitle = "Select 1 of 6 bio-weapons to start Wave 1  -  Click a card or press [1]-[6]";
-        int subW = Raylib.MeasureText(subtitle, 14);
-        Raylib.DrawText(subtitle, (1280 - subW) / 2, 124, 14, new Color(165, 185, 210, 255));
+        Raylib.DrawText(title, (1280 - titleW) / 2, 104, 26, new Color(80, 235, 215, 255));
 
         var defs = WeaponDatabase.GetAll();
         bool mouseClicked = inputEnabled && Raylib.IsMouseButtonPressed(MouseButton.Left);
         int selected = -1;
 
         const float cardW = 360f;
-        const float cardH = 228f;
+        const float cardH = 216f;
         const float gapX = 28f;
-        const float gapY = 20f;
+        const float gapY = 22f;
         const float startX = 72f;
         const float startY = 152f;
 
@@ -228,35 +224,22 @@ public sealed class LevelUpScreen
             Raylib.DrawRectangleRoundedLinesEx(card, 0.04f, 6, hovered ? 2.2f : 1.4f, border);
             Raylib.DrawRectangle((int)card.X + 2, (int)card.Y, (int)card.Width - 4, 4, def.Color);
 
-            // Key badge [1]-[6]
-            Rectangle keyBadge = new(card.X + 16f, card.Y + 14f, 34f, 24f);
-            Raylib.DrawRectangleRec(keyBadge, hovered ? def.Color : new Color(26, 34, 48, 255));
-            Raylib.DrawRectangleLinesEx(keyBadge, 1f, def.Color);
-            string keyLabel = $"[{i + 1}]";
-            int kw = Raylib.MeasureText(keyLabel, 13);
-            Raylib.DrawText(keyLabel, (int)keyBadge.X + (34 - kw) / 2, (int)keyBadge.Y + 5, 13, hovered ? new Color(10, 14, 20, 255) : Color.White);
-
-            // Role tag right-aligned
-            string roleTag = GetRoleTag(def.Type);
-            int rtw = Raylib.MeasureText(roleTag, 11);
-            Raylib.DrawText(roleTag, (int)(card.X + card.Width - 16f - rtw), (int)card.Y + 20, 11, def.Color);
-
             // Weapon Name
-            DrawFittedText(def.Name, (int)card.X + 16, (int)card.Y + 48, 18, 13, 328, Color.White);
+            DrawFittedText(def.Name, (int)card.X + 16, (int)card.Y + 20, 19, 13, 328, Color.White);
 
             // Stats line
             string statsLine = FormatStartStats(def);
-            DrawFittedText(statsLine, (int)card.X + 16, (int)card.Y + 76, 12, 10, 328, new Color(145, 215, 225, 255));
+            DrawFittedText(statsLine, (int)card.X + 16, (int)card.Y + 50, 12, 10, 328, new Color(145, 215, 225, 255));
 
-            Raylib.DrawLine((int)card.X + 16, (int)card.Y + 98, (int)(card.X + card.Width - 16), (int)card.Y + 98, new Color(36, 48, 68, 210));
+            Raylib.DrawLine((int)card.X + 16, (int)card.Y + 72, (int)(card.X + card.Width - 16), (int)card.Y + 72, new Color(36, 48, 68, 210));
 
             // Wrapped description
-            DrawWrappedText(def.Description, (int)card.X + 16, (int)card.Y + 110, 328, 13, 18, 4, new Color(190, 205, 225, 255));
+            DrawWrappedText(def.Description, (int)card.X + 16, (int)card.Y + 86, 328, 13, 18, 4, new Color(190, 205, 225, 255));
 
             // Bottom CTA
             string cta = $"CLICK OR PRESS [{i + 1}]";
             int ctaW = Raylib.MeasureText(cta, 12);
-            Raylib.DrawText(cta, (int)card.X + ((int)card.Width - ctaW) / 2, (int)card.Y + 198, 12, hovered ? def.Color : new Color(130, 160, 190, 230));
+            Raylib.DrawText(cta, (int)card.X + ((int)card.Width - ctaW) / 2, (int)card.Y + 184, 12, hovered ? def.Color : new Color(130, 160, 190, 230));
 
             if (selected < 0 && inputEnabled)
             {
@@ -270,7 +253,7 @@ public sealed class LevelUpScreen
 
         string footer = "ESC: Settings";
         int fw = Raylib.MeasureText(footer, 13);
-        Raylib.DrawText(footer, (1280 - fw) / 2, 652, 13, new Color(125, 145, 175, 220));
+        Raylib.DrawText(footer, (1280 - fw) / 2, 642, 13, new Color(125, 145, 175, 220));
 
         return selected;
     }
@@ -317,14 +300,6 @@ public sealed class LevelUpScreen
             Raylib.DrawRectangleRounded(card, 0.04f, 6, bg);
             Raylib.DrawRectangleRoundedLinesEx(card, 0.04f, 6, hovered ? 2.4f : 1.5f, border);
             Raylib.DrawRectangle((int)card.X + 2, (int)card.Y, (int)card.Width - 4, 5, c.AccentColor);
-
-            // Key badge [1]-[3]
-            Rectangle keyBadge = new(card.X + 18f, card.Y + 18f, 36f, 26f);
-            Raylib.DrawRectangleRec(keyBadge, hovered ? c.AccentColor : new Color(26, 34, 48, 255));
-            Raylib.DrawRectangleLinesEx(keyBadge, 1f, c.AccentColor);
-            string keyLabel = $"[{i + 1}]";
-            int kw = Raylib.MeasureText(keyLabel, 13);
-            Raylib.DrawText(keyLabel, (int)keyBadge.X + (36 - kw) / 2, (int)keyBadge.Y + 6, 13, hovered ? new Color(10, 14, 20, 255) : Color.White);
 
             // Right pill badge
             int bw = Raylib.MeasureText(c.BadgeText, 11) + 18;
